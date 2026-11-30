@@ -1,18 +1,42 @@
 import React, { useState } from "react";
 import urlPhoto from "../assets/url.svg";
 import { motion } from "framer-motion";
+import api from "../api/api";
+import toast from "react-hot-toast";
 
 const LandingPage = () => {
   const [url, setUrl] = useState("");
 
-  const handleShorten = () => {
+  const handleShorten = async () => {
     if (!url.trim()) {
       alert("Please enter a valid URL.");
       return;
     }
 
     // API call
+    try {
+
+      const bearerToken = localStorage.getItem("token");
+      const response = await api.post(
+        "/api/urls/shorten",
+        {
+          originalUrl: url
+        },
+        {
+          headers:{
+            Authorization: bearerToken
+          }
+        }
+      )
+
+      toast.success("URL Shortened!")
+      console.log(response)
+    } catch (error) {
+      console.log(error)
+      toast.error("Error while shortening")
+    }
     console.log(url);
+    setUrl("")
   };
 
   return (

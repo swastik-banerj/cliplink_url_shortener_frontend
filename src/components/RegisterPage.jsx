@@ -20,7 +20,7 @@ const RegisterPage = () => {
     try{
 
       const response = await api.post(
-        "/public/register",
+        "/api/auth/public/register",
         data
       );
 

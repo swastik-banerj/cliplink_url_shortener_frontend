@@ -1,5 +1,8 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import api from "../api/api"
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
   const {
@@ -8,13 +11,28 @@ const LoginPage = () => {
     formState: { errors, isSubmitting },
   } = useForm();
 
+  const navigate = useNavigate();
+
   const onSubmit = async (data) => {
     console.log(data);
 
     // Example
-    // await axios.post("/api/auth/login", data);
+    try{
+      const response = await api.post("/api/auth/public/login", data);
 
-    alert("Login Successful!");
+      const token = response.data.token;
+
+      localStorage.setItem("token",`Bearer ${token}`);
+
+      toast.success("Login Successfull !");
+      console.log(response)
+      navigate("/dashboard")
+
+
+    }catch(error){
+      console.log(error)
+      toast.error("Login Failed!");
+    }
   };
 
   return (
