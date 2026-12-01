@@ -14,7 +14,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
-    console.log(data);
+    //console.log(data);
 
     // Example
     try{
@@ -25,7 +25,7 @@ const LoginPage = () => {
       localStorage.setItem("token",`Bearer ${token}`);
 
       toast.success("Login Successfull !");
-      console.log(response)
+      //console.log(response)
       navigate("/dashboard")
 
 
